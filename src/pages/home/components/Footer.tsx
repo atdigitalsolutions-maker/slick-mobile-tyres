@@ -1,0 +1,162 @@
+const footerLinks = {
+  Services: [
+    { label: "Emergency Fitting", href: "/#services" },
+    { label: "Home & Driveway", href: "/#services" },
+    { label: "Office Fitting", href: "/#services" },
+    { label: "Puncture Repair", href: "/#services" },
+    { label: "Wheel Balancing", href: "/#services" },
+    { label: "Fleet & Commercial", href: "/#services" },
+  ],
+  Coverage: [
+    { label: "Glasgow City Centre", href: "/areas/glasgow-city-centre" },
+    { label: "Paisley", href: "/areas/paisley" },
+    { label: "East Kilbride", href: "/areas/east-kilbride" },
+    { label: "Cumbernauld", href: "/areas/cumbernauld" },
+    { label: "Hamilton", href: "/areas/hamilton" },
+    { label: "All Glasgow Areas", href: "/areas" },
+  ],
+  Company: [
+    { label: "Our Locations", href: "/locations" },
+    { label: "Coverage Areas", href: "/areas" },
+    { label: "Articles", href: "/articles" },
+    { label: "Contact", href: "/contact" },
+    { label: "Why Choose Us", href: "/#whyus" },
+    { label: "Pricing", href: "/#pricing" },
+  ],
+};
+
+const citationLinks = [
+  {
+    label: "Google Business",
+    href: "https://maps.app.goo.gl/T3aXWs4xryTegE15A",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61571859642813",
+  },
+];
+
+export default function Footer() {
+  return (
+    <footer className="w-full bg-gray-950 pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 pb-12 border-b border-white/10">
+          {/* Left */}
+          <div>
+            <div className="flex items-center gap-2 mb-5">
+              <div className="w-8 h-8 flex items-center justify-center bg-red-600 rounded-full">
+                <i className="ri-car-line text-white text-base"></i>
+              </div>
+              <span className="text-lg font-bold text-white">
+                Slick<span className="text-red-500">Mobile</span>Tyres
+              </span>
+            </div>
+            <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-8">
+              Professional mobile tyre fitting across Glasgow and surrounding areas. We come to you — home,
+              office or roadside. Fast, reliable and fully insured.
+            </p>
+
+            <div className="flex flex-col gap-3">
+              <a
+                href="tel:01416735064"
+                className="flex items-center gap-3 text-gray-400 text-sm hover:text-white transition-colors cursor-pointer"
+              >
+                <div className="w-6 h-6 flex items-center justify-center">
+                  <i className="ri-phone-line text-red-500"></i>
+                </div>
+                0141 6735064
+              </a>
+              <div className="flex items-center gap-3 text-gray-400 text-sm">
+                <div className="w-6 h-6 flex items-center justify-center">
+                  <i className="ri-map-pin-2-line text-red-500"></i>
+                </div>
+                18 Station Rd, Baillieston, Glasgow G69 7UF
+              </div>
+              <a
+                href="https://maps.app.goo.gl/T3aXWs4xryTegE15A"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="flex items-center gap-3 text-gray-400 text-sm hover:text-white transition-colors cursor-pointer"
+              >
+                <div className="w-6 h-6 flex items-center justify-center">
+                  <i className="ri-map-pin-line text-red-500"></i>
+                </div>
+                View on Google Maps
+              </a>
+            </div>
+          </div>
+
+          {/* Right links */}
+          <div className="grid grid-cols-3 gap-6">
+            {Object.entries(footerLinks).map(([heading, links]) => (
+              <div key={heading}>
+                <p className="text-white text-xs font-semibold tracking-widest uppercase mb-5">
+                  {heading}
+                </p>
+                <ul className="flex flex-col gap-3">
+                  {links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="text-gray-400 hover:text-red-400 text-sm transition-colors cursor-pointer"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center gap-4 pt-8">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
+            <p className="text-gray-500 text-xs">
+              &copy; {new Date().getFullYear()} Slick Mobile Tyres. All rights reserved.
+            </p>
+            <div className="flex items-center gap-5">
+              <a
+                href="https://www.facebook.com/profile.php?id=61571859642813"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-400 transition-colors cursor-pointer"
+                aria-label="Facebook"
+              >
+                <i className="ri-facebook-fill"></i>
+              </a>
+              <a
+                href="https://maps.app.goo.gl/T3aXWs4xryTegE15A"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-400 transition-colors cursor-pointer"
+                aria-label="Google Maps"
+              >
+                <i className="ri-map-pin-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          {/* Subtle citations */}
+          <nav
+            aria-label="Business listings"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
+          >
+            {citationLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="text-gray-600 text-xs hover:text-gray-300 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+  );
+}
