@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /articles
+Allow: /articles/*
+Allow: /areas
+Allow: /areas/*
+Allow: /contact
+Allow: /locations
+Sitemap: https://slickmobiletyres.co.uk/sitemap.xml
